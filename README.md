@@ -18,13 +18,13 @@ Official guide: https://docs.github.com/en/pages/getting-started-with-github-pag
 
 ## Downloads and install commands
 
-The app is published as **releases of this repository**: <https://github.com/OriolNuez/tachyon-website/releases>. Each release carries six files, built in the app repository with `npm run release`:
+The app is published as **releases of this repository**: <https://github.com/OriolNuez/tachyon-website/releases>. Each release carries six files, built in the app repository (`npm run bundle:python`, then `npm run desktop:build` and `electron-builder --mac --win`):
 
 | File | Used by |
 |---|---|
-| `Tachyon-mac-arm64.zip` | Apple silicon Macs |
-| `Tachyon-mac-x64.zip` | Intel Macs |
-| `Tachyon-Setup-windows-x64.exe` | Windows |
+| `GreenScarf-mac-arm64.zip` | Apple silicon Macs |
+| `GreenScarf-mac-x64.zip` | Intel Macs |
+| `GreenScarf-Setup-windows-x64.exe` | Windows |
 | `install.sh` / `install.ps1` | the one-line install commands |
 | `SHA256SUMS.txt` | checksums the install commands verify |
 
@@ -46,12 +46,12 @@ irm https://github.com/OriolNuez/tachyon-website/releases/latest/download/instal
 - `assets/gentleman-*.webp` are animated WebPs built from the app's transparent gentleman sprites (intro, bike and hat tip), each with a `-still.webp` shown when reduced motion is on.
 - `assets/shot-*.webp` and `assets/step-contacts.webp` are real screenshots of the app with invented data only.
 - Motion: the opening line types out, the scarf ribbon draws in, and the gentleman animates. All of it stops when reduced motion is on.
-- From 0.2.0 the release files are named `Tachyon-*` and the installed app opens as Tachyon; the page says so in the install section. Releases don't bundle IBM Bob Shell, so Ask Bob uses a copy already installed on the computer.
+- From 0.3.0 the release files are named `GreenScarf-*` and the app installs as Green Scarf, replacing Tachyon (0.2.0) and Tachy-on Village. It copies Tachyon's sign-ins and Outlook draft history across on first start, and moves `Documents/Tachyon` to `Documents/Green Scarf`. Releases don't bundle IBM Bob Shell, so Ask Bob uses a copy already installed on the computer.
 - Screenshots should be reviewed carefully before publishing: screenshots or previews containing real company/customer/contact names should be replaced with **sanitised demo data**. Never publish real contact names, email addresses, phone numbers, client information, or campaign data without appropriate authorisation.
 
 ## Before launch checklist
 
-- [ ] Rename the app and its release files to Green Scarf in the next release, then drop the note about the earlier name from the install section.
+- [x] Rename the app and its release files to Green Scarf (0.3.0).
 - [ ] Replace any screenshot with sensitive or unapproved information with a sanitised demo screenshot.
 - [ ] Confirm that advertised features and supported operating systems match the actual release.
 - [x] Downloads published as release assets and linked with exact file names; install guidance for unsigned builds is on the page.
@@ -61,4 +61,4 @@ irm https://github.com/OriolNuez/tachyon-website/releases/latest/download/instal
 
 ## Scope
 
-This is a **website**, not the desktop application's backend. It cannot import Cognism data or embed an authenticated Chrome session; those features belong in Tachyon's desktop implementation.
+This is a **website**, not the desktop application's backend. It cannot import Cognism data or embed an authenticated Chrome session; those features belong in the Green Scarf desktop app.
